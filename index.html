@@ -7,36 +7,34 @@
 <title>DukaanPro - Business Tools</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#17243a}
-header{background:#15365b;color:white;padding:25px 15px;text-align:center}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5fb;color:#17243a}
+header{background:#15365b;color:white;padding:28px 15px;text-align:center}
 header h1{font-size:32px;margin:0}
 header p{color:#d8e7f8}
-nav{background:white;padding:15px;text-align:center}
-nav a{color:#1764a5;text-decoration:none;font-weight:bold}
-main{max-width:850px;margin:auto;padding:20px 15px}
+nav{background:white;padding:14px;text-align:center;position:sticky;top:0}
+nav a{color:#1764a5;text-decoration:none;font-weight:bold;margin:8px}
+main{max-width:1000px;margin:auto;padding:18px 13px}
 .intro{text-align:center;margin:25px 0}
 .intro h2{color:#15365b}
-.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-.card{background:white;padding:22px;border-radius:14px;box-shadow:0 3px 14px #00000010}
-.card h3{color:#174b7c}
-label{display:block;margin-top:12px}
-input,select{width:100%;padding:13px;margin-top:7px;border:1px solid #ccd5e1;border-radius:8px;font-size:16px}
-button{width:100%;padding:13px;margin-top:15px;border:0;border-radius:8px;background:#1764a5;color:white;font-size:16px;font-weight:bold}
-.result{margin-top:15px;padding:13px;background:#eaf4ff;border-radius:8px;line-height:1.7;font-weight:bold}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:white;padding:20px;border-radius:14px;box-shadow:0 3px 14px #00000012}
+.card h3{color:#174b7c;margin-top:0}
+label{display:block;margin-top:12px;font-weight:bold;font-size:14px}
+input,select{width:100%;padding:12px;margin-top:6px;border:1px solid #ccd5e1;border-radius:8px;font-size:16px}
+button{padding:12px;margin-top:14px;border:0;border-radius:8px;background:#1764a5;color:white;font-size:15px;font-weight:bold;cursor:pointer}
+.result{margin-top:13px;padding:12px;background:#eaf4ff;border-radius:8px;line-height:1.7;font-weight:bold;overflow-wrap:anywhere}
+.full{grid-column:1/-1}
 footer{background:#15365b;color:white;text-align:center;padding:25px;margin-top:30px}
+.small{font-size:13px;color:#64748b}
+@media print{header,nav,footer,.no-print{display:none!important}body{background:white}.card{box-shadow:none}}
 </style>
 </head>
 <body>
-
 <header>
 <h1>🏪 DukaanPro</h1>
 <p>Smart Tools for Every Business</p>
 </header>
-
-<nav>
-<a href="#tools">Home | Business Tools</a>
-</nav>
-
+<nav><a href="#tools">Home | Business Tools</a></nav>
 <main>
 <section class="intro">
 <h2>आपके बिजनेस का स्मार्ट साथी</h2>
@@ -48,30 +46,70 @@ footer{background:#15365b;color:white;text-align:center;padding:25px;margin-top:
 <div class="card">
 <h3>🧮 GST Calculator</h3>
 <label>राशि (₹)</label>
-<input type="number" id="amount" placeholder="1000" min="0">
-
+<input type="number" id="amount" placeholder="1000">
 <label>GST Rate</label>
 <select id="gst">
-<option value="5">5%</option>
-<option value="12">12%</option>
-<option value="18" selected>18%</option>
-<option value="28">28%</option>
+<option value="5">5%</option><option value="12">12%</option>
+<option value="18" selected>18%</option><option value="28">28%</option>
 </select>
-
 <button onclick="calculateGST()">Calculate GST</button>
 <div class="result" id="gstResult">यहाँ परिणाम दिखेगा</div>
 </div>
 
 <div class="card">
-<h3>💰 Profit Calculator</h3>
+<h3>💰 Profit & Loss Calculator</h3>
 <label>खरीद मूल्य (₹)</label>
-<input type="number" id="cost" placeholder="500" min="0">
-
+<input type="number" id="cost" placeholder="500">
 <label>बिक्री मूल्य (₹)</label>
-<input type="number" id="selling" placeholder="700" min="0">
-
+<input type="number" id="selling" placeholder="700">
 <button onclick="calculateProfit()">Calculate Profit</button>
 <div class="result" id="profitResult">यहाँ परिणाम दिखेगा</div>
+</div>
+
+<div class="card">
+<h3>🧾 Invoice Generator</h3>
+<label>दुकान / बिजनेस का नाम</label>
+<input id="shop" placeholder="आपकी दुकान का नाम">
+<label>ग्राहक का नाम</label>
+<input id="customer" placeholder="ग्राहक का नाम">
+<label>प्रोडक्ट का नाम</label>
+<input id="product" placeholder="प्रोडक्ट">
+<label>मात्रा</label>
+<input type="number" id="qty" placeholder="1">
+<label>एक प्रोडक्ट की कीमत (₹)</label>
+<input type="number" id="price" placeholder="100">
+<button onclick="makeInvoice()">बिल बनाएँ</button>
+<div class="result" id="invoiceResult">आपका बिल यहाँ दिखेगा</div>
+<button class="no-print" onclick="window.print()">🖨️ बिल प्रिंट / PDF</button>
+</div>
+
+<div class="card">
+<h3>🏦 EMI Calculator</h3>
+<label>लोन राशि (₹)</label>
+<input type="number" id="loan" placeholder="100000">
+<label>सालाना ब्याज दर (%)</label>
+<input type="number" id="interest" placeholder="10">
+<label>समय (वर्ष)</label>
+<input type="number" id="years" placeholder="5">
+<button onclick="calculateEMI()">Calculate EMI</button>
+<div class="result" id="emiResult">यहाँ परिणाम दिखेगा</div>
+</div>
+
+<div class="card">
+<h3>📱 QR Code Generator</h3>
+<label>अपना टेक्स्ट या लिंक लिखें</label>
+<input id="qrText" placeholder="https://example.com">
+<button onclick="makeQR()">Generate QR Code</button>
+<div class="result" id="qrResult">QR Code यहाँ दिखेगा</div>
+<p class="small">QR बनाने के लिए इंटरनेट कनेक्शन जरूरी है।</p>
+</div>
+
+<div class="card">
+<h3>🎂 Age Calculator</h3>
+<label>अपनी जन्म तारीख चुनें</label>
+<input type="date" id="birthDate">
+<button onclick="calculateAge()">Calculate Age</button>
+<div class="result" id="ageResult">यहाँ उम्र दिखेगी</div>
 </div>
 
 </section>
@@ -85,38 +123,70 @@ footer{background:#15365b;color:white;text-align:center;padding:25px;margin-top:
 
 <script>
 function calculateGST(){
-const amount=Number(document.getElementById("amount").value);
-const rate=Number(document.getElementById("gst").value);
-const result=document.getElementById("gstResult");
-
-if(!Number.isFinite(amount)||amount<=0){
-result.textContent="कृपया सही राशि डालें।";
-return;
-}
-
-const tax=amount*rate/100;
-const total=amount+tax;
-
-result.innerHTML="GST: ₹"+tax.toFixed(2)+
-"<br>कुल राशि: ₹"+total.toFixed(2);
+const a=Number(document.getElementById("amount").value);
+const r=Number(document.getElementById("gst").value);
+const out=document.getElementById("gstResult");
+if(!Number.isFinite(a)||a<=0){out.textContent="सही राशि डालें।";return;}
+const tax=a*r/100;
+out.innerHTML="GST: ₹"+tax.toFixed(2)+"<br>कुल राशि: ₹"+(a+tax).toFixed(2);
 }
 
 function calculateProfit(){
-const cost=Number(document.getElementById("cost").value);
-const selling=Number(document.getElementById("selling").value);
-const result=document.getElementById("profitResult");
-
-if(!Number.isFinite(cost)||!Number.isFinite(selling)||cost<0||selling<=0){
-result.textContent="कृपया सही कीमतें डालें।";
-return;
+const c=Number(document.getElementById("cost").value);
+const s=Number(document.getElementById("selling").value);
+const out=document.getElementById("profitResult");
+if(document.getElementById("cost").value===""||document.getElementById("selling").value===""||c<0||s<0){out.textContent="सही कीमतें डालें।";return;}
+const p=s-c;
+out.innerHTML=(p>=0?"मुनाफा: ₹":"नुकसान: ₹")+Math.abs(p).toFixed(2);
 }
 
-const profit=selling-cost;
+function makeInvoice(){
+const shop=document.getElementById("shop").value||"DukaanPro";
+const customer=document.getElementById("customer").value||"ग्राहक";
+const product=document.getElementById("product").value;
+const q=Number(document.getElementById("qty").value);
+const p=Number(document.getElementById("price").value);
+const out=document.getElementById("invoiceResult");
+if(!product||q<=0||p<0||document.getElementById("qty").value===""||document.getElementById("price").value===""){out.textContent="कृपया सही जानकारी भरें।";return;}
+out.innerHTML="<h3>"+shop+"</h3>ग्राहक: "+customer+"<hr>प्रोडक्ट: "+product+"<br>मात्रा: "+q+"<br>कीमत: ₹"+p.toFixed(2)+"<hr><b>कुल बिल: ₹"+(q*p).toFixed(2)+"</b>";
+}
 
-result.textContent=(profit>=0?"मुनाफा: ₹":"नुकसान: ₹")+
-Math.abs(profit).toFixed(2);
+function calculateEMI(){
+const principal=Number(document.getElementById("loan").value);
+const annual=Number(document.getElementById("interest").value);
+const years=Number(document.getElementById("years").value);
+const out=document.getElementById("emiResult");
+if(principal<=0||annual<0||years<=0||!document.getElementById("loan").value||!document.getElementById("years").value||document.getElementById("interest").value===""){out.textContent="सही जानकारी भरें।";return;}
+const n=years*12;
+const r=annual/1200;
+const emi=r===0?principal/n:principal*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+out.innerHTML="मासिक EMI: ₹"+emi.toFixed(2)+"<br>कुल भुगतान: ₹"+(emi*n).toFixed(2)+"<br>कुल ब्याज: ₹"+(emi*n-principal).toFixed(2);
+}
+
+function makeQR(){
+const value=document.getElementById("qrText").value.trim();
+const out=document.getElementById("qrResult");
+if(!value){out.textContent="पहले टेक्स्ट या लिंक लिखें।";return;}
+out.innerHTML="";
+if(typeof QRCode==="undefined"){out.textContent="QR सेवा लोड नहीं हुई। इंटरनेट चालू करके पेज दोबारा खोलें।";return;}
+new QRCode(out,{text:value,width:180,height:180});
+}
+
+function calculateAge(){
+const value=document.getElementById("birthDate").value;
+const out=document.getElementById("ageResult");
+if(!value){out.textContent="जन्म तारीख चुनें।";return;}
+const dob=new Date(value+"T00:00:00");
+const today=new Date();
+if(dob>today){out.textContent="भविष्य की तारीख सही नहीं है।";return;}
+let y=today.getFullYear()-dob.getFullYear();
+let m=today.getMonth()-dob.getMonth();
+let d=today.getDate()-dob.getDate();
+if(d<0){m--;d+=new Date(today.getFullYear(),today.getMonth(),0).getDate();}
+if(m<0){y--;m+=12;}
+out.textContent="आपकी उम्र: "+y+" साल, "+m+" महीने और "+d+" दिन";
 }
 </script>
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </body>
 </html>
